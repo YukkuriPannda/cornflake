@@ -7,7 +7,6 @@
     btop
     bat
 
-    neovim
     wezterm
     kitty
     nixfmt-rfc-style

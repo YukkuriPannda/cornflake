@@ -4,13 +4,7 @@
     ../../home-manager/hyprland.nix
     ../../home-manager/tofi.nix
     ../../home-manager/direnv.nix
-    ../../home-manager/waybar.nix
   ];
-  home = rec {
-    username = "hare";
-    homeDirectory = "/home/${username}";
-    stateVersion = "24.11";
-  };
   home.packages = with pkgs; [
     vscode
     vivaldi

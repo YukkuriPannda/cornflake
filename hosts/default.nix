@@ -23,7 +23,6 @@ let
                   "wheel"
                 ];
               };
-              programs.git.enable = true;
             }
           ];
         inherit system;
@@ -54,22 +53,22 @@ let
 in
 rec {
   hosts = {
-    myNixOS = mkHost {
+    arcadia = mkHost {
       system = "x86_64-linux";
-      hostname = "myNixOS";
+      hostname = "Arcadia";
       username = "hare";
       systemModules = [
-        ./myNixOS/nixos.nix
+        ./arcadia/nixos.nix
       ];
       homeModule = [
-        ./myNixOS/home-manager.nix
+        ./arcadia/home-manager.nix
       ];
     };
   };
   nixos = {
-    myNixOS = hosts.myNixOS.nixos;
+    arcadia = hosts.arcadia.nixos;
   };
   home-manager = {
-    myNixOS = hosts.myNixOS.home-manager;
+    arcadia = hosts.arcadia.home-manager;
   };
 }
