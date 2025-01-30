@@ -1,4 +1,4 @@
-# Play.nix
+# 🌽❄
 
 my nixos configuration
 
