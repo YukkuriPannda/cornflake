@@ -18,6 +18,7 @@
     ../../programs/v4l2.nix
     ../../programs/desktop/hyprland.nix
     ../../programs/fcitx.nix
+    ../../programs/steam.nix
   ];
   environment.systemPackages = with pkgs; [
     deno
