@@ -181,7 +181,6 @@
         );
     };
     plugins = [
-      # pkgs.hyprlandPlugins.
     ];
   };
   home.sessionVariables = {

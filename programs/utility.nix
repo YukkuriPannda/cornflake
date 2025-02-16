@@ -4,7 +4,7 @@
     zip
     unzip
     ripgrep
-    btop
+    btop-rocm
     bat
 
     wezterm

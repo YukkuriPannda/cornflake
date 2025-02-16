@@ -38,7 +38,7 @@ let
         extraSpecialArgs = {
           inherit inputs hostname username;
         };
-        modules = homeModule ++ [
+        modules = [
           {
             home = {
               inherit username;
@@ -47,7 +47,8 @@ let
             };
             programs.home-manager.enable = true;
           }
-        ];
+          (import ../system/home-manager)
+        ] ++ homeModule;
       };
     };
 in

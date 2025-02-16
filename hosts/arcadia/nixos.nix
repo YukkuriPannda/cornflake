@@ -24,12 +24,13 @@
     deno
     nodejs
     pnpm
-    scrcpy
-    tetrio-desktop
-    # kicad
-    # blender-hip
-    gimp
-    inkscape
+
+    qemu
+    (pkgs.writeShellScriptBin "qemu-system-x86_64-uefi" ''
+      qemu-system-x86_64 \
+        -bios ${pkgs.OVMF.fd}/FV/OVMF.fd \
+        "$@"
+    '')
   ];
 
   boot.loader.systemd-boot.enable = true;

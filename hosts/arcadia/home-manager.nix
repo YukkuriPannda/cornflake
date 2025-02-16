@@ -9,13 +9,21 @@
     vscode
     vivaldi
     discord
-    discord-canary
     helvum
     obs-studio
     superfile
     plemoljp
     plemoljp-nf
     prismlauncher
+    scrcpy
+    tetrio-desktop
+    kicad
+    blender-hip
+    gimp
+    inkscape
+    obsidian
+    zed-editor
+    easyeffects
   ];
   programs.git = {
     enable = true;
