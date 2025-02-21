@@ -8,6 +8,5 @@
     bat
 
     wezterm
-    kitty
     nixfmt-rfc-style
   ];}

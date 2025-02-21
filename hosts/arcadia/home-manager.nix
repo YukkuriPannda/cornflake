@@ -2,15 +2,18 @@
 {
   imports = [
     ../../home-manager/hyprland.nix
+    ./display.nix
+
     ../../home-manager/tofi.nix
     ../../home-manager/direnv.nix
+    ../../home-manager/firefox.nix
+    ../../home-manager/obs-studio.nix
   ];
   home.packages = with pkgs; [
     vscode
     vivaldi
     discord
     helvum
-    obs-studio
     superfile
     plemoljp
     plemoljp-nf
@@ -38,6 +41,18 @@
         sansSerif = [ "Noto Sans" ];
         monospace = [ "PlemolJP NF Console" ];
       };
+    };
+  };
+
+  xdg.mimeApps = {
+    enable = true;
+
+    defaultApplications = {
+      "text/html" = "vivaldi-stable.desktop";
+      "x-scheme-handler/http" = "vivaldi-stable.desktop";
+      "x-scheme-handler/https" = "vivaldi-stable.desktop";
+      "x-scheme-handler/about" = "vivaldi-stable.desktop";
+      "x-scheme-handler/unknown" = "vivaldi-stable.desktop";
     };
   };
 }

@@ -7,11 +7,9 @@
       withUWSM = true;
     };
     hyprlock.enable = true;
-    
-    regreet.enable = true;
   };
   services.hypridle.enable = true;
-  
+
   environment.systemPackages = with pkgs; [
     swww
     eww

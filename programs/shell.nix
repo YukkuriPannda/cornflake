@@ -12,6 +12,7 @@
   };
 
   environment.systemPackages = with pkgs; [
+    fishPlugins.z
     bc
     jq
     socat
