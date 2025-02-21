@@ -65,11 +65,24 @@ rec {
         ./arcadia/home-manager.nix
       ];
     };
+    fungus = mkHost {
+      system = "x86_64-linux";
+      hostname = "Fungus";
+      username = "hare";
+      systemModules = [
+        ./fungus/nixos.nix
+      ];
+      homeModule = [
+        ./fungus/home-manager.nix
+      ];
+    };
   };
   nixos = {
     arcadia = hosts.arcadia.nixos;
+    fungus = hosts.fungus.nixos;
   };
   home-manager = {
     arcadia = hosts.arcadia.home-manager;
+    fungus = hosts.fungus.home-manager;
   };
 }
