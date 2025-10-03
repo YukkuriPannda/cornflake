@@ -1,4 +1,5 @@
-{ pkgs, ... }: {
+{ pkgs, ... }:
+{
   wayland.windowManager.hyprland = {
     enable = true;
     systemd.enable = false;
@@ -23,6 +24,8 @@
         "dconf write /org/gnome/desktop/interface/monospace-font-name 'Noto Sans Mono Medium 11'"
       ];
 
+      ecosystem.no_update_news = true;
+
       input = {
         kb_layout = "us";
         kb_variant = "";
@@ -41,10 +44,10 @@
       };
 
       general = {
-        gaps_in = 8;
-        gaps_out = 10;
-        border_size = 4;
-        "col.active_border" = "rgba(6e848cee) rgba(ffffffee) 45deg";
+        gaps_in = 4;
+        gaps_out = 7;
+        border_size = 3;
+        "col.active_border" = "rgba(6e848cee) rgba(eeeeffee) 90deg";
         "col.inactive_border" = "rgba(595959aa)";
         layout = "dwindle";
         allow_tearing = true;
@@ -101,6 +104,7 @@
         "float,title:^(Picture.*)$"
         "pin,title:^(Picture.*)$"
         "immediate, class:^(Terraria)$"
+        "idleinhibit fullscreen, class:^(steam_app.*)$"
       ];
 
       workspace = [
@@ -184,9 +188,13 @@
     plugins = [
     ];
   };
+  home.packages = with pkgs; [
+    swww
+    eww
+  ];
   home.sessionVariables = {
-    HYPRCURSOR_THEME = "";
-    HYPRCURSOR_SIZE = "12";
+    HYPRCURSOR_THEME = "rose-pine-hyprcursor";
+    HYPRCURSOR_SIZE = "24";
     XCURSOR_SIZE = "24";
     GTK_BACKEND = "wayland";
     QT_QPA_PLATFORM = "wayland;xcb";
@@ -194,5 +202,26 @@
     XDG_SESSION_TYPE = "wayland";
     XDG_CURRENT_DESKTOP = "Hyprland";
     XDG_SESSION_DESKTOP = "Hyprland";
+  };
+  services.fnott = {
+    enable = true;
+    settings = {
+      main = {
+        anchor = "bottom-right";
+        min-width = 400;
+
+        title-font = "Noto Sans Medium:size=12";
+        title-color = "ffffffff";
+        title-format = "<i>%a%A</i>";
+        summary-font = "Noto Sans Regular:size=16";
+        summary-color = "ffffffff";
+        summary-format = "%s\n";
+        body-font = "Noto Sans Regular:size=14";
+        body-color = "ffffffff";
+        body-format = "%b";
+        background = "1a1a1aee";
+        border-radius = 10;
+      };
+    };
   };
 }

@@ -1,17 +1,20 @@
-{ conifg, pkgs, ... }:
+{ pkgs, inputs, ... }:
 {
+  home.stateVersion = "25.05";
   imports = [
     ../../home-manager/hyprland.nix
     ./display.nix
 
+    ../../home-manager/vscode.nix
     ../../home-manager/tofi.nix
     ../../home-manager/direnv.nix
     ../../home-manager/firefox.nix
     ../../home-manager/obs-studio.nix
+    ../../home-manager/blender.nix
   ];
   home.packages = with pkgs; [
-    vscode
     vivaldi
+    google-chrome
     discord
     helvum
     superfile
@@ -21,13 +24,29 @@
     scrcpy
     tetrio-desktop
     kicad
-    blender-hip
     gimp
     inkscape
     obsidian
     zed-editor
-    easyeffects
+    davinci-resolve
+    kdePackages.filelight
+    inputs.zen-browser.packages."${system}".default
+    (deno.overrideAttrs (oldAttrs: {
+      doCheck = false;
+    }))
+    nodejs_24
+    pnpm
+    godot
+    nixd
+    rust-analyzer
+    beeper
+    aseprite
+    zrythm
   ];
+  services.easyeffects = {
+    enable = true;
+  };
+
   programs.git = {
     enable = true;
     userName = "Hare";
