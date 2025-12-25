@@ -17,7 +17,6 @@
     google-chrome
     discord
     helvum
-    superfile
     plemoljp
     plemoljp-nf
     prismlauncher
@@ -28,20 +27,29 @@
     inkscape
     obsidian
     zed-editor
-    davinci-resolve
+    # davinci-resolve
     kdePackages.filelight
     inputs.zen-browser.packages."${system}".default
     (deno.overrideAttrs (oldAttrs: {
       doCheck = false;
     }))
     nodejs_24
-    pnpm
     godot
+    unityhub
     nixd
     rust-analyzer
     beeper
     aseprite
-    zrythm
+    bambu-studio
+    orca-slicer
+
+    # voicevox-core
+    # voicevox-engine
+    # voicevox
+
+    vinegar
+
+    antigravity
   ];
   services.easyeffects = {
     enable = true;
@@ -49,8 +57,8 @@
 
   programs.git = {
     enable = true;
-    userName = "Hare";
-    userEmail = "kei.hiracchi.0928@gmail.com";
+    settings.user.name = "Hare";
+    settings.user.email = "kei.hiracchi.0928@gmail.com";
   };
 
   fonts = {

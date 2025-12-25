@@ -7,7 +7,7 @@ let
   config.boot.kernelPackages = pkgs.linuxPackages_latest;
 in
 {
-  system.stateVersion = "25.05";
+  system.stateVersion = "25.11";
 
   imports = [
     ./hardware-configuration.nix
@@ -48,6 +48,8 @@ in
     bluez-tools
     bluetuith
     obexftp
+    fzf
+    ghq
   ];
   environment.sessionVariables.NIXOS_OZONE_WL = "1";
 
@@ -76,12 +78,14 @@ in
     5173
     8000
     9001
+    2222 # crtb server
     11434
   ];
   networking.firewall.allowedUDPPorts = [ ];
 
   services.udev.extraRules = ''
     ATTRS{idVendor}=="3151", ATTRS{idProduct}=="502d", MODE="0777"
+    ATTRS{idVendor}=="414", ATTRS{idProduct}=="211a", MODE="0777"
     KERNEL=="hidraw*", SUBSYSTEM=="hidraw", MODE="0660", GROUP="input"
   '';
 
@@ -116,4 +120,5 @@ in
   boot.loader.efi.canTouchEfiVariables = true;
 
   boot.initrd.kernelModules = [ "amdgpu" ];
+
 }

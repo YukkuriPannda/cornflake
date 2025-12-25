@@ -8,6 +8,6 @@
     ./sound.nix
 
     ./uwsm.nix
-    ./regreet.nix
+    ./greeter.nix
   ];
 }
