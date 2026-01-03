@@ -1,9 +1,7 @@
 # 🌽❄
 
-my nixos configuration
+```
+sudo nixos-rebuild switch --flake .#<host>
 
-## TODO
-
-- [ ] More adjustments about uwsm and hyprland
-- [ ] Setting up for uniform configuration for common applications
-- [ ] Make it selectable for NixOS/Nix-darwin/Standalone
+nix run .#home-manager -- switch --flake .#<host>
+```
