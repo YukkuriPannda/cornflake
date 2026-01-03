@@ -60,6 +60,10 @@ in
   ];
   networking.firewall.allowedUDPPorts = [ ];
 
+  services.openvpn.servers = {
+    homeVPN = { config = '' config /root/nixos/openvpn/homeVPN.conf ''; };
+  };
+
   services.udev.extraRules = ''
     ATTRS{idVendor}=="3151", ATTRS{idProduct}=="502d", MODE="0777"
     ATTRS{idVendor}=="414", ATTRS{idProduct}=="211a", MODE="0777"

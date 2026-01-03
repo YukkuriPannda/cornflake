@@ -40,7 +40,6 @@
         };
 
         natural_scroll = true;
-        sensitivity = -1.0;
       };
 
       general = {

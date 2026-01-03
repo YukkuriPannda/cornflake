@@ -1,10 +1,9 @@
-{ pkgs, inputs, ... }:
+{ pkgs, inputs, lib, ... }:
 {
   home.stateVersion = "25.05";
   imports = [
     ../../home-manager/hyprland.nix
     ../../home-manager/hyprland-theme-thin.nix
-
 
     ../../home-manager/tofi.nix
     ../../home-manager/direnv.nix
@@ -43,6 +42,8 @@
       };
     };
   };
+
+  wayland.windowManager.hyprland.settings.input.sensitivity = -0.5;
 
   xdg.mimeApps = {
     enable = true;
