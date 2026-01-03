@@ -12,6 +12,8 @@
     ../../home-manager/fnott.nix
     ../../home-manager/direnv.nix
     ../../home-manager/obs-studio.nix
+    ../../home-manager/wezterm
+    ../../home-manager/fish
   ];
   hare.hyprland = {
     style = import ../../home-manager/hyprland/styles/thin.nix { inherit lib; };

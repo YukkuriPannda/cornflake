@@ -3,6 +3,8 @@
   home.stateVersion = "25.05";
   imports = [
     ../../home-manager/direnv.nix
+    ../../home-manager/wezterm
+    ../../home-manager/fish
   ];
   home.packages = with pkgs; [
   ];

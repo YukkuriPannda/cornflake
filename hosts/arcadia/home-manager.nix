@@ -13,6 +13,9 @@
 
     ./display.nix
 
+    ../../home-manager/wezterm
+    ../../home-manager/fish
+
     ../../home-manager/vscode.nix
     ../../home-manager/direnv.nix
     ../../home-manager/firefox.nix
