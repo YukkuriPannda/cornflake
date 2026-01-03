@@ -1,17 +1,25 @@
-{ pkgs, inputs, ... }:
+{
+  pkgs,
+  inputs,
+  lib,
+  ...
+}:
 {
   home.stateVersion = "25.05";
   imports = [
-    ../../home-manager/hyprland.nix
+    ../../home-manager/hyprland
+    ../../home-manager/tofi.nix
+    ../../home-manager/fnott.nix
+
     ./display.nix
 
     ../../home-manager/vscode.nix
-    ../../home-manager/tofi.nix
     ../../home-manager/direnv.nix
     ../../home-manager/firefox.nix
     ../../home-manager/obs-studio.nix
     ../../home-manager/blender.nix
   ];
+  hare.hyprland.input.sensitivity = -1.0;
   home.packages = with pkgs; [
     vivaldi
     google-chrome
@@ -39,7 +47,7 @@
     nixd
     rust-analyzer
     beeper
-    aseprite
+    # aseprite
     bambu-studio
     orca-slicer
 

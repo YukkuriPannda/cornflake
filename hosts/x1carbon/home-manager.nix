@@ -1,14 +1,22 @@
-{ pkgs, inputs, lib, ... }:
+{
+  pkgs,
+  inputs,
+  lib,
+  ...
+}:
 {
   home.stateVersion = "25.05";
   imports = [
-    ../../home-manager/hyprland.nix
-    ../../home-manager/hyprland-theme-thin.nix
-
+    ../../home-manager/hyprland
     ../../home-manager/tofi.nix
+    ../../home-manager/fnott.nix
     ../../home-manager/direnv.nix
     ../../home-manager/obs-studio.nix
   ];
+  hare.hyprland = {
+    style = import ../../home-manager/hyprland/styles/thin.nix { inherit lib; };
+    input.sensitivity = -0.6;
+  };
   home.packages = with pkgs; [
     vivaldi
     discord
@@ -42,8 +50,6 @@
       };
     };
   };
-
-  wayland.windowManager.hyprland.settings.input.sensitivity = -0.5;
 
   xdg.mimeApps = {
     enable = true;

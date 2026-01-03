@@ -47,7 +47,8 @@ let
             programs.home-manager.enable = true;
           }
           (import ../system/home-manager)
-        ] ++ homeModule;
+        ]
+        ++ homeModule;
       };
     };
 in
