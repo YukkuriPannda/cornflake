@@ -64,6 +64,17 @@ rec {
         ./arcadia/home-manager.nix
       ];
     };
+    x1carbon = mkHost {
+      system = "x86_64-linux";
+      hostname = "x1carbon";
+      username = "hare";
+      systemModules = [
+        ./x1carbon/nixos.nix
+      ];
+      homeModule = [
+        ./x1carbon/home-manager.nix
+      ];
+    };
     fungus = mkHost {
       system = "x86_64-linux";
       hostname = "Fungus";
@@ -79,9 +90,11 @@ rec {
   nixos = {
     arcadia = hosts.arcadia.nixos;
     fungus = hosts.fungus.nixos;
+    x1carbon = hosts.x1carbon.nixos;
   };
   home-manager = {
     arcadia = hosts.arcadia.home-manager;
     fungus = hosts.fungus.home-manager;
+    x1carbon = hosts.x1carbon.home-manager;
   };
 }
