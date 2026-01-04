@@ -18,6 +18,7 @@
   hare.hyprland = {
     style = import ../../home-manager/hyprland/styles/thin.nix { inherit lib; };
     input.sensitivity = -0.6;
+    wallpaperCommand = "swww img /usr/share/wallpaper/";
   };
   home.packages = with pkgs; [
     vivaldi

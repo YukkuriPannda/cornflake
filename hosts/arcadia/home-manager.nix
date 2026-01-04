@@ -22,7 +22,10 @@
     ../../home-manager/obs-studio.nix
     ../../home-manager/blender.nix
   ];
-  hare.hyprland.input.sensitivity = -1.0;
+  hare.hyprland = {
+    input.sensitivity = -1.0;
+    wallpaperCommand = "swww img /usr/share/wallpaper/arknights-02.jpg";
+  };
   home.packages = with pkgs; [
     vivaldi
     google-chrome
