@@ -10,21 +10,18 @@ let
     }:
     {
       nixos = inputs.nixpkgs.lib.nixosSystem {
-        modules =
-          with inputs;
-          systemModules
-          ++ [
-            {
-              users.users.${username} = {
-                isNormalUser = true;
-                description = "";
-                extraGroups = [
-                  "networkmanager"
-                  "wheel"
-                ];
-              };
-            }
-          ];
+        modules = systemModules ++ [
+          {
+            users.users.${username} = {
+              isNormalUser = true;
+              description = "";
+              extraGroups = [
+                "networkmanager"
+                "wheel"
+              ];
+            };
+          }
+        ];
         inherit system;
         specialArgs = {
           inherit inputs hostname username;
@@ -88,14 +85,6 @@ rec {
       ];
     };
   };
-  nixos = {
-    arcadia = hosts.arcadia.nixos;
-    fungus = hosts.fungus.nixos;
-    x1carbon = hosts.x1carbon.nixos;
-  };
-  home-manager = {
-    arcadia = hosts.arcadia.home-manager;
-    fungus = hosts.fungus.home-manager;
-    x1carbon = hosts.x1carbon.home-manager;
-  };
+  nixos = builtins.mapAttrs (_: host: host.nixos) hosts;
+  home-manager = builtins.mapAttrs (_: host: host.home-manager) hosts;
 }

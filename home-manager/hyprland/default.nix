@@ -6,6 +6,7 @@
 }:
 let
   inherit (lib) mkOption recursiveUpdate types;
+  rosePineHyprcursor = pkgs.callPackage ./rose-pine-hyprcursor.nix { };
 
   defaultInput = {
     kb_layout = "us";
@@ -220,10 +221,14 @@ in
       plugins = [
       ];
     };
-    home.packages = with pkgs; [
-      swww
-      eww
-    ];
+    home.packages =
+      [
+        rosePineHyprcursor
+      ]
+      ++ (with pkgs; [
+        swww
+        eww
+      ]);
     home.sessionVariables = {
       HYPRCURSOR_THEME = "rose-pine-hyprcursor";
       HYPRCURSOR_SIZE = "24";

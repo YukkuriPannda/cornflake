@@ -53,21 +53,21 @@
         max-icon-size = 64; # デフォルト32 -> 強調
         icon = "dialog-information"; # フォールバック（任意）
 
-        dpi-aware = "auto";
+        dpi-aware = false;
       };
 
       low = {
-        timeout = 4;
+        default-timeout = 4;
         border-color = "232327ff";
       };
 
       normal = {
-        timeout = 7;
+        default-timeout = 7;
         border-color = "2a2a2fff";
       };
 
       critical = {
-        timeout = 0;
+        default-timeout = 0;
         border-color = "6a6a6fff";
         border-size = 2;
         background = "101012f2";
