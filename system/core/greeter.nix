@@ -1,10 +1,33 @@
 { config, pkgs, ... }:
 let
+  rosePineHyprcursor = pkgs.callPackage ../../home-manager/hyprland/rose-pine-hyprcursor.nix { };
   hyprGreetConf = pkgs.writeText "hyprland-greetd.conf" ''
     monitor = DP-1, 5120x2880@60, 0x0, 2
 
     monitor = DP-2, disable
     monitor = DP-3, disable
+
+    env = HYPRCURSOR_THEME,rose-pine-hyprcursor
+    env = HYPRCURSOR_SIZE,24
+    env = XCURSOR_SIZE,24
+
+    env = XDG_CURRENT_DESKTOP,Hyprland
+    env = XDG_SESSION_TYPE,wayland
+    env = XDG_SESSION_DESKTOP,Hyprland"
+
+    general {
+      border_size = 0
+    }
+
+    animations {
+      enabled = false
+    }
+
+    misc {
+      force_default_wallpaper = false
+      disable_hyprland_logo = true
+      disable_splash_rendering = true
+    }
 
     exec-once = ${config.programs.regreet.package or pkgs.regreet}/bin/regreet; hyprctl dispatch exit
   '';
@@ -15,6 +38,10 @@ in
     command = "${pkgs.hyprland}/bin/Hyprland --config ${hyprGreetConf}";
     user = "greeter";
   };
+
+  environment.systemPackages = [
+    rosePineHyprcursor
+  ];
 
   programs.regreet = {
     # greetd を Hyprland で動かす

@@ -50,6 +50,11 @@ let
       "dconf write /org/gnome/desktop/interface/font-name 'Noto Sans Medium 11'"
       "dconf write /org/gnome/desktop/interface/monospace-font-name 'Noto Sans Mono Medium 11'"
     ];
+    env = [
+      "XDG_CURRENT_DESKTOP,Hyprland"
+      "XDG_SESSION_TYPE,wayland"
+      "XDG_SESSION_DESKTOP,Hyprland"
+    ];
 
     ecosystem.no_update_news = true;
 
@@ -246,9 +251,6 @@ in
       GTK_BACKEND = "wayland";
       QT_QPA_PLATFORM = "wayland;xcb";
       QT_QPA_PLATFORMTHEME = "qt5ct";
-      XDG_SESSION_TYPE = "wayland";
-      XDG_CURRENT_DESKTOP = "Hyprland";
-      XDG_SESSION_DESKTOP = "Hyprland";
     };
   };
 }

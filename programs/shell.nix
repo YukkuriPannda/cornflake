@@ -15,6 +15,7 @@
     fishPlugins.z
     bc
     jq
+    tree
     socat
     acpi
     btrfs-progs
