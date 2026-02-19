@@ -7,25 +7,28 @@
 {
   home.stateVersion = "25.05";
   imports = [
-    ../../home-manager/hyprland
-    ../../home-manager/tofi.nix
-    ../../home-manager/fnott.nix
-
+    inputs.nix-index-database.homeModules.nix-index
     ./display.nix
-
+    ../../home-manager/tofi.nix
+    ../../home-manager/hyprland
+    ../../home-manager/fnott.nix
     ../../home-manager/wezterm
     ../../home-manager/fish
-
     ../../home-manager/vscode.nix
     ../../home-manager/direnv.nix
     ../../home-manager/firefox.nix
     ../../home-manager/obs-studio.nix
+    ../../home-manager/zeditor.nix
     ../../home-manager/blender.nix
+    ../../home-manager/voicevox.nix
   ];
   hare.hyprland = {
     input.sensitivity = -1.0;
     wallpaperCommand = "swww img /usr/share/wallpaper/arknights-02.jpg";
   };
+
+  programs.nix-index-database.comma.enable = true;
+
   home.packages = with pkgs; [
     vivaldi
     google-chrome
@@ -40,10 +43,9 @@
     gimp
     inkscape
     obsidian
-    zed-editor
     # davinci-resolve
     kdePackages.filelight
-    inputs.zen-browser.packages."${system}".default
+    inputs.zen-browser.packages."${stdenv.hostPlatform.system}".default
     (deno.overrideAttrs (oldAttrs: {
       doCheck = false;
     }))
@@ -56,10 +58,6 @@
     # aseprite
     bambu-studio
     orca-slicer
-
-    # voicevox-core
-    # voicevox-engine
-    # voicevox
 
     vinegar
 

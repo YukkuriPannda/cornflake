@@ -28,11 +28,13 @@ in
     rustfmt
     openssl
     vulkan-tools
+    android-tools
     android-file-transfer
 
     rocmPackages.rocm-runtime
     rocmPackages.rocminfo
     rocmPackages.clr
+    rocmPackages.rocm-smi
 
     qemu
     (pkgs.writeShellScriptBin "qemu-system-x86_64-uefi" ''
@@ -64,9 +66,8 @@ in
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIW2Yrqwi4YjIrdI8mygX5pTHDPmrUgbmpZ4WxoTqORi keihi@Vostro-LapTop"
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICi8Cciepfs1ikPdfyHjc9qJX5z2QLFF9jBszsyEvCMA nix-on-droid@localhost"
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAID8Eo/QDJtXqluvjNx5ZpeIt0c/yf/Mgr7dKhNWAICZX hare@x1carbon"
-      ];
+    ];
   };
-  programs.adb.enable = true;
   programs.nix-ld.enable = true;
 
   services.openssh.enable = true;

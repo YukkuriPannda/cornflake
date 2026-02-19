@@ -51,17 +51,23 @@ let
 in
 rec {
   hosts = {
-    arcadia = mkHost {
-      system = "x86_64-linux";
-      hostname = "Arcadia";
-      username = "hare";
-      systemModules = [
-        ./arcadia/nixos.nix
-      ];
-      homeModule = [
-        ./arcadia/home-manager.nix
-      ];
-    };
+    arcadia =
+      let
+        inputs.nixpkgs = import inputs.nixpkgs {
+          config.rocmSupport = true;
+        };
+      in
+      mkHost {
+        system = "x86_64-linux";
+        hostname = "Arcadia";
+        username = "hare";
+        systemModules = [
+          ./arcadia/nixos.nix
+        ];
+        homeModule = [
+          ./arcadia/home-manager.nix
+        ];
+      };
     x1carbon = mkHost {
       system = "x86_64-linux";
       hostname = "x1carbon";

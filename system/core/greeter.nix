@@ -35,7 +35,7 @@ in
 {
   services.greetd.enable = true;
   services.greetd.settings.default_session = {
-    command = "${pkgs.hyprland}/bin/Hyprland --config ${hyprGreetConf}";
+    command = "${pkgs.hyprland}/bin/start-hyprland -- -c ${hyprGreetConf}";
     user = "greeter";
   };
 

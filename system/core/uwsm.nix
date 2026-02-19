@@ -6,7 +6,7 @@
       hyprland = {
         prettyName = "Hyprland";
         comment = "Hyprland compositor managed by UWSM";
-        binPath = lib.mkDefault "${pkgs.hyprland}/bin/Hyprland";
+        binPath = "${pkgs.hyprland}/bin/start-hyprland";
       };
     };
   };
