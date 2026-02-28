@@ -53,15 +53,9 @@
     unityhub
     nixd
     rust-analyzer
-    beeper
-    # aseprite
+    aseprite
     bambu-studio
     orca-slicer
-
-    vinegar
-
-    antigravity
-
     davinci-resolve
   ];
   services.easyeffects = {

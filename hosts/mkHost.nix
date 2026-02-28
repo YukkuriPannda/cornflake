@@ -16,8 +16,8 @@ in
     modules =
       systemModules
       ++ (map (u: { pkgs, ... }: {
-        users.users.${u.username} = import u.userNixos { inherit pkgs; };
-      }) (builtins.filter (u: u ? userNixos) users))
+        users.users.${u.username} = import u.nixos { inherit pkgs; };
+      }) (builtins.filter (u: u ? nixos) users))
       ++ [
         {
           users.users = builtins.listToAttrs (map (u: {
@@ -56,7 +56,8 @@ in
           programs.home-manager.enable = true;
         }
         (import ../system/home-manager)
-      ] ++ u.homeModule;
+        u.home
+      ];
     };
   }) users);
 }
