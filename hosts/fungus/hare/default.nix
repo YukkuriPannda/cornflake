@@ -1,17 +1,16 @@
-{ conifg, pkgs, ... }:
+{ pkgs, ... }:
 {
   home.stateVersion = "25.05";
   imports = [
-    ../../home-manager/direnv.nix
-    ../../home-manager/wezterm
-    ../../home-manager/fish
+    ../../../home-manager/direnv.nix
+    ../../../home-manager/wezterm
+    ../../../home-manager/fish
   ];
-  home.packages = with pkgs; [
-  ];
+  home.packages = with pkgs; [ ];
   programs.git = {
     enable = true;
-    userName = "Hare";
-    userEmail = "kei.hiracchi.0928@gmail.com";
+    settings.user.name = "Hare";
+    settings.user.email = "kei.hiracchi.0928@gmail.com";
   };
 
   fonts = {

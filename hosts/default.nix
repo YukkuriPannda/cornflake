@@ -6,5 +6,5 @@ rec {
     fungus = import ./fungus inputs;
   };
   nixos = builtins.mapAttrs (_: host: host.nixos) hosts;
-  home-manager = builtins.mapAttrs (_: host: host.home-manager) hosts;
+  home-manager = builtins.foldl' (a: b: a // b) { } (map (h: h.home-manager) (builtins.attrValues hosts));
 }

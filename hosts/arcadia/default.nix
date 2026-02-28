@@ -5,7 +5,11 @@ in
 mkHost {
   system = "x86_64-linux";
   hostname = "Arcadia";
-  username = "hare";
+  users = [
+    {
+      username = "hare";
+      homeModule = [ ./hare ];
+    }
+  ];
   systemModules = [ ./nixos.nix ];
-  homeModule = [ ./home-manager.nix ];
 }
