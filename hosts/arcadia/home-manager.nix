@@ -43,7 +43,6 @@
     gimp
     inkscape
     obsidian
-    # davinci-resolve
     kdePackages.filelight
     inputs.zen-browser.packages."${stdenv.hostPlatform.system}".default
     (deno.overrideAttrs (oldAttrs: {
@@ -62,6 +61,8 @@
     vinegar
 
     antigravity
+
+    davinci-resolve
   ];
   services.easyeffects = {
     enable = true;
