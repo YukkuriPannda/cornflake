@@ -1,8 +1,4 @@
-{
-  pkgs,
-  username,
-  ...
-}:
+{ pkgs, ... }:
 let
   config.boot.kernelPackages = pkgs.linuxPackages_latest;
 in
@@ -36,16 +32,6 @@ in
   ];
   environment.sessionVariables.NIXOS_OZONE_WL = "1";
 
-  users.users.${username} = {
-    extraGroups = [
-      "docker"
-    ];
-    shell = pkgs.fish;
-    openssh.authorizedKeys.keys = [
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIfql/a6ZtxOPgBhFzOfgTO6HGcy0Se9mgMLmOa40vMF"
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIW2Yrqwi4YjIrdI8mygX5pTHDPmrUgbmpZ4WxoTqORi keihi@Vostro-LapTop"
-    ];
-  };
   programs.nix-ld.enable = true;
   programs.light.enable = true;
 

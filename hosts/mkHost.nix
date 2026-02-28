@@ -13,25 +13,30 @@ let
 in
 {
   nixos = inputs.nixpkgs.lib.nixosSystem {
-    modules = systemModules ++ [
-      {
-        users.users = builtins.listToAttrs (map (u: {
-          name = u.username;
-          value = {
-            isNormalUser = true;
-            description = "";
-            extraGroups = [
-              "networkmanager"
-              "wheel"
-            ];
-          };
-        }) users);
-      }
-    ];
+    modules =
+      systemModules
+      ++ (map (u: { pkgs, ... }: {
+        users.users.${u.username} = import u.userNixos { inherit pkgs; };
+      }) (builtins.filter (u: u ? userNixos) users))
+      ++ [
+        {
+          users.users = builtins.listToAttrs (map (u: {
+            name = u.username;
+            value = {
+              isNormalUser = true;
+              description = "";
+              extraGroups = [
+                "networkmanager"
+                "wheel"
+              ];
+            };
+          }) users);
+        }
+      ];
     inherit system;
     specialArgs = {
       inherit inputs hostname;
-      username = (builtins.head users).username;
+      users = map (u: u.username) users;
     };
   };
   home-manager = builtins.listToAttrs (map (u: {

@@ -8,7 +8,8 @@ mkHost {
   users = [
     {
       username = "hare";
-      homeModule = [ ./hare ];
+      homeModule = [ ./hare/home-manager.nix ];
+      userNixos = ./hare/nixos.nix;
     }
   ];
   systemModules = [ ./nixos.nix ];
