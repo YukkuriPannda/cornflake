@@ -34,6 +34,9 @@
         apps.home-manager = {
           type = "app";
           program = "${hm}/bin/home-manager";
+          meta = {
+            description = "Home Manager for Nix";
+          };
         };
       }
     ));

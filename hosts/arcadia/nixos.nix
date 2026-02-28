@@ -5,6 +5,12 @@ in
 {
   system.stateVersion = "25.11";
 
+  cornflake.greeter.monitors = [
+    "DP-1, 5120x2880@60, 0x0, 2"
+    "DP-2, disable"
+    "DP-3, disable"
+  ];
+
   imports = [
     ./hardware-configuration.nix
 
@@ -39,7 +45,7 @@ in
         "$@"
     '')
 
-    wineWowPackages.waylandFull
+    wineWow64Packages.waylandFull
     winetricks
 
     bluez

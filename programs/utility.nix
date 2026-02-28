@@ -10,6 +10,6 @@
     bat
     wezterm
     libsixel
-    nixfmt-rfc-style
+    nixfmt
   ];
 }
