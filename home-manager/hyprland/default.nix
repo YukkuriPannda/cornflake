@@ -105,6 +105,7 @@ let
       "SUPER, E, exec, $terminal"
       "SUPER, Q, killactive,"
       "SUPER, L, exec, $lock"
+      "SUPER_SHIFT, L, exec, hyprctl dispatch dpms off"
       "SUPER_SHIFT, M, exec, loginctl terminate-user $USER"
 
       # prsc

@@ -8,7 +8,6 @@
   home.stateVersion = "25.05";
   imports = [
     inputs.nix-index-database.homeModules.nix-index
-    ../display.nix
     ../../../home-manager/tofi.nix
     ../../../home-manager/hyprland
     ../../../home-manager/fnott.nix
@@ -21,6 +20,12 @@
     ../../../home-manager/zeditor.nix
     ../../../home-manager/blender.nix
     ../../../home-manager/voicevox.nix
+  ];
+
+  wayland.windowManager.hyprland.settings.monitor = [
+        "DP-1, 5120x2880@60, 0x0, 2"
+        "DP-2, 2560x1440@144, 2560x0, 1, transform, 0"
+        "DP-3, 1920x1080@144, -1080x-240, 1, transform, 1"
   ];
   hare.hyprland = {
     input.sensitivity = -1.0;
@@ -57,6 +62,7 @@
     bambu-studio
     orca-slicer
     davinci-resolve
+    antigravity
   ];
   services.easyeffects = {
     enable = true;
