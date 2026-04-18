@@ -38,7 +38,6 @@
     vivaldi
     google-chrome
     discord
-    helvum
     plemoljp
     plemoljp-nf
     prismlauncher
