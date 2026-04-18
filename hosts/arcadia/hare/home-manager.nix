@@ -29,7 +29,7 @@
   ];
   hare.hyprland = {
     input.sensitivity = -1.0;
-    wallpaperCommand = "swww img /usr/share/wallpaper/arknights-02.jpg";
+    wallpaperCommand = "awww img /usr/share/wallpaper/arknights-02.jpg";
   };
 
   programs.nix-index-database.comma.enable = true;
