@@ -18,12 +18,15 @@
   hare.hyprland = {
     style = import ../../../home-manager/hyprland/styles/thin.nix { inherit lib; };
     input.sensitivity = -0.6;
+<<<<<<< Updated upstream
     wallpaperCommand = "awww img /usr/share/wallpaper/";
+=======
+    wallpaperCommand = "swww img /usr/share/wallpaper/001.png";
+>>>>>>> Stashed changes
   };
   home.packages = with pkgs; [
     vivaldi
     discord
-    helvum
     plemoljp
     plemoljp-nf
     prismlauncher

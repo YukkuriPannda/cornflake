@@ -33,7 +33,6 @@ in
   environment.sessionVariables.NIXOS_OZONE_WL = "1";
 
   programs.nix-ld.enable = true;
-  programs.light.enable = true;
 
   services.openssh.enable = true;
 
