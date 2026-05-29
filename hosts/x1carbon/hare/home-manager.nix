@@ -5,7 +5,7 @@
   ...
 }:
 {
-  home.stateVersion = "25.05";
+  home.stateVersion = "26.05";
   imports = [
     ../../../home-manager/hyprland
     ../../../home-manager/tofi.nix
@@ -18,11 +18,7 @@
   hare.hyprland = {
     style = import ../../../home-manager/hyprland/styles/thin.nix { inherit lib; };
     input.sensitivity = -0.6;
-<<<<<<< Updated upstream
     wallpaperCommand = "awww img /usr/share/wallpaper/";
-=======
-    wallpaperCommand = "swww img /usr/share/wallpaper/001.png";
->>>>>>> Stashed changes
   };
   home.packages = with pkgs; [
     vivaldi
