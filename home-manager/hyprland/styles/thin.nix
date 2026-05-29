@@ -4,8 +4,16 @@
     gaps_in = 0;
     gaps_out = 0;
     border_size = 2;
-    "col.active_border" = "rgba(6e848cee) rgba(eeeeffee) 90deg";
-    "col.inactive_border" = "rgba(595959aa)";
+    col = {
+      active_border = {
+        colors = [
+          "rgba(6e848cee)"
+          "rgba(eeeeffee)"
+        ];
+        angle = 90;
+      };
+      inactive_border = "rgba(595959aa)";
+    };
     layout = "dwindle";
     allow_tearing = true;
   };
@@ -31,13 +39,51 @@
   animations = lib.mkForce {
     enabled = true;
     animation = [
-      "windowsIn, 1, 1, default, popin 90%"
-      "windowsOut, 1, 100, default, popin 80%"
-      "windowsMove, 1, 3, default"
-      "border, 1, 10, default"
-      "borderangle, 1, 8, default"
-      "fade, 1, 7, default"
-      "workspaces, 1, 5, default, slidefade 10%"
+      {
+        leaf = "windowsIn";
+        enabled = true;
+        speed = 1;
+        bezier = "default";
+        style = "popin 90%";
+      }
+      {
+        leaf = "windowsOut";
+        enabled = true;
+        speed = 100;
+        bezier = "default";
+        style = "popin 80%";
+      }
+      {
+        leaf = "windowsMove";
+        enabled = true;
+        speed = 3;
+        bezier = "default";
+      }
+      {
+        leaf = "border";
+        enabled = true;
+        speed = 10;
+        bezier = "default";
+      }
+      {
+        leaf = "borderangle";
+        enabled = true;
+        speed = 8;
+        bezier = "default";
+      }
+      {
+        leaf = "fade";
+        enabled = true;
+        speed = 7;
+        bezier = "default";
+      }
+      {
+        leaf = "workspaces";
+        enabled = true;
+        speed = 5;
+        bezier = "default";
+        style = "slidefade 10%";
+      }
     ];
   };
 }

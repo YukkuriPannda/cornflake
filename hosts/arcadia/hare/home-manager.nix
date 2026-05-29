@@ -19,13 +19,30 @@
     ../../../home-manager/obs-studio.nix
     ../../../home-manager/zeditor.nix
     ../../../home-manager/blender.nix
-    ../../../home-manager/voicevox.nix
+    # ../../../home-manager/voicevox.nix
   ];
 
   wayland.windowManager.hyprland.settings.monitor = [
-        "DP-1, 5120x2880@60, 0x0, 2"
-        "DP-2, 2560x1440@144, 2560x0, 1, transform, 0"
-        "DP-3, 1920x1080@144, -1080x-240, 1, transform, 1"
+    {
+      output = "DP-1";
+      mode = "5120x2880@60";
+      position = "0x0";
+      scale = 2;
+    }
+    {
+      output = "DP-2";
+      mode = "2560x1440@144";
+      position = "2560x0";
+      scale = 1;
+      transform = 0;
+    }
+    {
+      output = "DP-3";
+      mode = "1920x1080@144";
+      position = "-1080x-240";
+      scale = 1;
+      transform = 1;
+    }
   ];
   hare.hyprland = {
     input.sensitivity = -1.0;
@@ -41,6 +58,7 @@
     plemoljp
     plemoljp-nf
     prismlauncher
+    nodejs
     scrcpy
     tetrio-desktop
     kicad
@@ -48,11 +66,9 @@
     inkscape
     obsidian
     kdePackages.filelight
-    inputs.zen-browser.packages."${stdenv.hostPlatform.system}".default
     (deno.overrideAttrs (oldAttrs: {
       doCheck = false;
     }))
-    nodejs_24
     godot
     unityhub
     nixd
@@ -61,7 +77,8 @@
     bambu-studio
     orca-slicer
     davinci-resolve
-    antigravity
+    inputs.zen-browser.packages."${stdenv.hostPlatform.system}".default
+    inputs.insomnia.packages.${stdenv.hostPlatform.system}.default
   ];
   services.easyeffects = {
     enable = true;
@@ -71,6 +88,11 @@
     enable = true;
     settings.user.name = "Hare";
     settings.user.email = "kei.hiracchi.0928@gmail.com";
+    signing = {
+      format = "ssh";
+      key = "~/.ssh/git-sign.pub";
+      signByDefault = true;
+    };
   };
 
   fonts = {
@@ -92,6 +114,7 @@
       "x-scheme-handler/https" = "vivaldi-stable.desktop";
       "x-scheme-handler/about" = "vivaldi-stable.desktop";
       "x-scheme-handler/unknown" = "vivaldi-stable.desktop";
+      "x-scheme-handler/vivaldi" = "vivaldi-stable.desktop";
     };
   };
 }

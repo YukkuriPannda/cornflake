@@ -6,9 +6,20 @@ in
   system.stateVersion = "25.11";
 
   cornflake.greeter.monitors = [
-    "DP-1, 5120x2880@60, 0x0, 2"
-    "DP-2, disable"
-    "DP-3, disable"
+    {
+      output = "DP-1";
+      mode = "5120x2880@60";
+      position = "0x0";
+      scale = 2;
+    }
+    {
+      output = "DP-2";
+      disabled = true;
+    }
+    {
+      output = "DP-3";
+      disabled = true;
+    }
   ];
 
   imports = [
@@ -54,6 +65,7 @@ in
     obexftp
     fzf
     ghq
+    gh
   ];
   environment.sessionVariables.NIXOS_OZONE_WL = "1";
 
@@ -69,8 +81,7 @@ in
     5173
     8000
     9001
-    2222 # crtb server
-    11434
+    25565
   ];
   networking.firewall.allowedUDPPorts = [ ];
 
