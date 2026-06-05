@@ -78,7 +78,7 @@
     orca-slicer
     davinci-resolve
     inputs.zen-browser.packages."${stdenv.hostPlatform.system}".default
-    inputs.insomnia.packages.${stdenv.hostPlatform.system}.default
+    inputs.yoi.packages.${stdenv.hostPlatform.system}.default
   ];
   services.easyeffects = {
     enable = true;

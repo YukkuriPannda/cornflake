@@ -11,5 +11,6 @@
     wezterm
     libsixel
     nixfmt
+    nil
   ];
 }
