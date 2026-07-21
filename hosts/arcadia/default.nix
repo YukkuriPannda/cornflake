@@ -12,5 +12,8 @@ mkHost {
       nixos = ./hare/nixos.nix;
     }
   ];
-  systemModules = [ ./nixos.nix ];
+  systemModules = [
+    inputs.tourbox-linux.nixosModules.default
+    ./nixos.nix
+  ];
 }

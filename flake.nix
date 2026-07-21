@@ -11,6 +11,7 @@
     nixos-hardware.url = "github:NixOS/nixos-hardware";
     zen-browser.url = "github:xaragon/zen-browser-flake";
     yoi.url = "git+ssh://git@gitea.hareworks.net/Hare/yoi.git?ref=develop";
+    tourbox-linux.url = "github:HareK02/TourBox-Linux";
 
     nix-index-database.url = "github:Mic92/nix-index-database";
     nix-index-database.inputs.nixpkgs.follows = "nixpkgs";

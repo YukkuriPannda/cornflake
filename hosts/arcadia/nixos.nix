@@ -90,6 +90,7 @@ in
     ATTRS{idVendor}=="414", ATTRS{idProduct}=="211a", MODE="0777"
     KERNEL=="hidraw*", SUBSYSTEM=="hidraw", MODE="0660", GROUP="input"
   '';
+  services.tourbox-linux.enable = true;
 
   hardware.bluetooth = {
     enable = true;
