@@ -14,6 +14,7 @@ mkHost {
   ];
   systemModules = [
     inputs.tourbox-linux.nixosModules.default
+    # inputs.shojiwm.nixosModules.default
     ./nixos.nix
   ];
 }

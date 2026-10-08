@@ -36,9 +36,6 @@ in
     ../../programs/steam.nix
   ];
   environment.systemPackages = with pkgs; [
-    cargo
-    rustc
-    rustfmt
     openssl
     vulkan-tools
     android-tools
@@ -48,13 +45,6 @@ in
     rocmPackages.rocminfo
     rocmPackages.clr
     rocmPackages.rocm-smi
-
-    qemu
-    (pkgs.writeShellScriptBin "qemu-system-x86_64-uefi" ''
-      qemu-system-x86_64 \
-        -bios ${pkgs.OVMF.fd}/FV/OVMF.fd \
-        "$@"
-    '')
 
     wineWow64Packages.waylandFull
     winetricks
@@ -68,6 +58,14 @@ in
     gh
   ];
   environment.sessionVariables.NIXOS_OZONE_WL = "1";
+
+  # programs.shojiwm = {
+  #   enable = true;
+  #   initConfig = {
+  #     enable = true;
+  #     users = [ "hare" ];
+  #   };
+  # };
 
   programs.nix-ld.enable = true;
 
@@ -111,6 +109,11 @@ in
         AutoEnable = true;
       };
     };
+  };
+
+  systemd.coredump.settings.Coredump = {
+    Storage = "none";
+    ProcessSizeMax = "0";
   };
 
   boot.kernelPackages = config.boot.kernelPackages;

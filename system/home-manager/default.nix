@@ -1,11 +1,17 @@
+{ config, ... }:
 {
   imports = [
     ./theme-switcher.nix
   ];
 
-    home.activation = {
-        makedir = ''
-            mkdir -p ~/.config/cornflake
-        '';
-      };
+  programs.nh = {
+    enable = true;
+    flake = "${config.home.homeDirectory}/cornflake";
+  };
+
+  home.activation = {
+    makedir = ''
+      mkdir -p ~/.config/cornflake
+    '';
+  };
 }

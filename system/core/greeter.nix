@@ -62,7 +62,7 @@ in
       rosePineHyprcursor
     ];
 
-    programs.regreet = {
+    services.displayManager.regreet = {
       # greetd を Hyprland で動かす
       enable = true;
       theme.name = "Adwaita-dark";

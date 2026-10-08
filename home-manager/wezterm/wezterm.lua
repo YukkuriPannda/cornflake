@@ -41,6 +41,7 @@ local config = {
 
   keys = {
     { key = 'V', mods = 'CTRL', action = wezterm.action.PasteFrom 'Clipboard' },
+    { key = 'Enter', mods = 'ALT', action = wezterm.action.DisableDefaultAssignment },
   }
 }
 
