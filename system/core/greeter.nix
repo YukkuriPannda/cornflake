@@ -38,9 +38,7 @@ let
     })
 
     hl.on("hyprland.start", function()
-      hl.exec_cmd("${
-        config.programs.regreet.package or pkgs.regreet
-      }/bin/regreet; ${pkgs.hyprland}/bin/hyprctl dispatch 'hl.dsp.exit()'")
+      hl.exec_cmd("${config.services.displayManager.regreet.package}/bin/regreet; ${pkgs.hyprland}/bin/hyprctl dispatch 'hl.dsp.exit()'")
     end)
   '';
 in

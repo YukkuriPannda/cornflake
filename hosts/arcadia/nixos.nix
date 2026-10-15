@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 let
   config.boot.kernelPackages = pkgs.linuxPackages_latest;
 in
@@ -89,6 +89,7 @@ in
     KERNEL=="hidraw*", SUBSYSTEM=="hidraw", MODE="0660", GROUP="input"
   '';
   services.tourbox-linux.enable = true;
+  systemd.services.tourbox-linux.reloadIfChanged = lib.mkForce false;
 
   hardware.bluetooth = {
     enable = true;
