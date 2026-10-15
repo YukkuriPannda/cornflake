@@ -14,7 +14,6 @@
     ../../../home-manager/fnott.nix
     ../../../home-manager/wezterm
     ../../../home-manager/fish
-    ../../../home-manager/vscode.nix
     ../../../home-manager/direnv.nix
     ../../../home-manager/firefox.nix
     ../../../home-manager/obs-studio.nix
