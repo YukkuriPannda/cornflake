@@ -13,5 +13,10 @@
     };
   };
 
+  programs.nh = {
+    enable = true;
+    flake = "/home/hare/cornflake";
+  };
+
   nixpkgs.config.allowUnfree = true;
 }
