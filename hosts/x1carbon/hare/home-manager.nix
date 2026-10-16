@@ -26,10 +26,6 @@
     plemoljp-nf
     zed-editor
   ];
-  services.easyeffects = {
-    enable = true;
-  };
-
   programs.git = {
     enable = true;
     settings.user.name = "Hare";
