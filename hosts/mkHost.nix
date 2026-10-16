@@ -12,6 +12,8 @@ let
   };
 in
 {
+  inherit hostname;
+
   nixos = inputs.nixpkgs.lib.nixosSystem {
     modules =
       systemModules

@@ -11,7 +11,7 @@ nix run .#home-manager -- switch --flake .#<username>@<host>
 `nh` 導入後:
 
 ```
-nh os switch -H <host>
+nh os switch
 
-nh home switch -c <username>@<host>
+nh home switch
 ```
