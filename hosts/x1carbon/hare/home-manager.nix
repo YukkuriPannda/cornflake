@@ -11,7 +11,6 @@
     ../../../home-manager/tofi.nix
     ../../../home-manager/fnott.nix
     ../../../home-manager/direnv.nix
-    ../../../home-manager/obs-studio.nix
     ../../../home-manager/wezterm
     ../../../home-manager/fish
   ];
@@ -25,13 +24,7 @@
     discord
     plemoljp
     plemoljp-nf
-    prismlauncher
-    scrcpy
-    gimp
     zed-editor
-    deno
-    nodejs_latest
-    # aseprite
   ];
   services.easyeffects = {
     enable = true;
