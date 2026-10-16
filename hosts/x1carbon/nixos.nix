@@ -12,7 +12,6 @@ in
     ../../programs/ssh.nix
     ../../programs/utility.nix
     ../../programs/shell.nix
-    ../../programs/docker.nix
     ../../programs/v4l2.nix
     ../../programs/desktop/hyprland.nix
     ../../programs/fcitx.nix
