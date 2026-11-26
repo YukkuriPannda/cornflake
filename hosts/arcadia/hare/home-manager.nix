@@ -65,7 +65,7 @@
     text = ''
       [cache.disk]
       dir = "${config.xdg.cacheHome}/sccache"
-      size = 42949672960
+      size = 85899345920
     '';
   };
 
