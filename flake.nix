@@ -13,6 +13,9 @@
     yoi.url = "git+ssh://git@gitea.hareworks.net/Hare/yoi.git?ref=develop";
     tourbox-linux.url = "github:HareK02/TourBox-Linux";
 
+    kache.url = "github:kunobi-ninja/kache";
+    kache.inputs.nixpkgs.follows = "nixpkgs";
+
     shojiwm.url = "github:bea4dev/ShojiWM";
     shojiwm.inputs.nixpkgs.follows = "nixpkgs";
 

@@ -69,6 +69,12 @@ in
 
   programs.nix-ld.enable = true;
 
+  services.kache = {
+    enable = true;
+    rustcWrapper = true;
+    daemon.enable = true;
+  };
+
   services.openssh.enable = true;
 
   services.udisks2.enable = true;

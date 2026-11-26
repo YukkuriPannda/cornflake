@@ -13,6 +13,7 @@ mkHost {
     }
   ];
   systemModules = [
+    inputs.kache.nixosModules.default
     inputs.tourbox-linux.nixosModules.default
     # inputs.shojiwm.nixosModules.default
     ./nixos.nix
