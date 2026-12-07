@@ -29,7 +29,9 @@
       ...
     }:
     {
-      nixosConfigurations = (import ./hosts inputs).nixos;
+      nixosConfigurations = (import ./hosts inputs).nixos // {
+        sakura = import ./hosts/sakura inputs;
+      };
       homeConfigurations = (import ./hosts inputs).home-manager;
     }
     // (inputs.flake-utils.lib.eachDefaultSystem (
